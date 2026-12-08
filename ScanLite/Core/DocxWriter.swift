@@ -266,8 +266,7 @@ enum DocxWriter {
 private extension Data {
     mutating func appendLE<T: FixedWidthInteger>(_ value: T) {
         var little = value.littleEndian
-        withUnsafeBytes(of: &little) { raw in
-            append(contentsOf: raw)
-        }
+ let bytes = Swift.withUnsafeBytes(of: &little) { Array($0) }
+append(contentsOf: bytes)
     }
 }
